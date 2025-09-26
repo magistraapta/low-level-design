@@ -1,0 +1,21 @@
+package strategy.parking;
+
+import java.util.List;
+import java.util.Optional;
+
+import entities.ParkingFloor;
+import entities.ParkingSpot;
+import vehicle.Vehicle;
+
+public class NearestFitStrategy implements ParkingStrategy {
+    @Override
+    public Optional<ParkingSpot> findSpot(List<ParkingFloor> parkingFloors, Vehicle vehicle) {
+        for (ParkingFloor parkingFloor : parkingFloors) {
+            Optional<ParkingSpot> spot = parkingFloor.findAvailableSpot(vehicle);
+            if (spot.isPresent()) {
+                return spot;
+            }
+        }
+        return Optional.empty();
+    }
+}

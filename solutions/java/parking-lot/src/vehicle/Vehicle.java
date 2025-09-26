@@ -1,0 +1,19 @@
+package vehicle;
+
+public abstract class Vehicle {
+    String licenseNumber;
+    VehicleSize vehicleSize;
+
+    public Vehicle(String licenseNumber, VehicleSize vehicleSize) {
+        this.licenseNumber = licenseNumber;
+        this.vehicleSize = vehicleSize;
+    }
+
+    public String getLicenseNumber() {
+        return licenseNumber;
+    }
+
+    public VehicleSize getVehicleSize() {
+        return vehicleSize;
+    }
+}
